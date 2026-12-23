@@ -23,7 +23,7 @@ FedRE-PD here means the schedule plus 16-bit broadcast.
 | PRA | 86.99% | 67.30 ± 3.22% | 72.55 ± 2.76% |
 | PAT | 91.06% | 86.25 ± 1.97% | 89.84 ± 0.62% |
 
-- Broadcast per round: 205.2 KB to 102.6 KB (2x smaller)
+- Broadcast per round: 205.2 KB to 102.6 KB in 16-bit (2x smaller), or 51.4 KB in 8-bit (4x smaller, PRA 72.34 ± 3.15%)
 - Time per round: 51.0 s to 22.2 s with 4 workers (2.3x faster, separate 5-round test)
 
 Our results stay below the paper's reported numbers. The improvement is over our own
