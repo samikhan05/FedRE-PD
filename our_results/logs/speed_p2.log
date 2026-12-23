@@ -1,0 +1,104 @@
+==================================================
+Algorithm: FedRE
+Local batch size: 32
+Local epochs: 1
+Local learing rate: 0.007
+Local learing rate decay: False
+Total number of clients: 10
+Clients join in each round: 1.0
+Clients randomly join: False
+Client drop rate: 0.0
+Client select regarding time: False
+Running times: 1
+Dataset: Cifar10
+Number of classes: 10
+Backbone: cnn
+Using device: cpu
+Using DP: False
+Auto break: 1
+DLG attack: False
+Total number of new clients: 0
+Fine tuning epoches on new clients: 0
+==================================================
+0
+Using single GPU or CPU
+
+============= Running time: 0th =============
+Creating server and clients ...
+FedAvgCNN(
+  (conv1): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (conv2): Sequential(
+    (0): Conv2d(32, 64, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (fc1): Sequential(
+    (0): Linear(in_features=1600, out_features=512, bias=True)
+    (1): ReLU(inplace=True)
+  )
+  (fc): Linear(in_features=512, out_features=10, bias=True)
+)
+
+Join ratio / total clients: 1.0 / 10
+Finished creating server and clients.
+
+-------------Round number: 0-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.04891304347826087, AUC: 0.558114493902279
+Client 1: Acc: 0.0023492560689115116, AUC: 0.34917706539018234
+Client 2: Acc: 0.0009666505558240696, AUC: 0.49909513752344503
+Client 3: Acc: 0.3471502590673575, AUC: 0.8530911344376135
+Client 4: Acc: 0.02096273291925466, AUC: 0.4002905864614276
+Client 5: Acc: 0.0, AUC: 0.2124331194183845
+Client 6: Acc: 0.0, AUC: 0.31596904689325817
+Client 7: Acc: 0.012872628726287264, AUC: 0.46496957441721365
+Client 8: Acc: 0.278902677988243, AUC: 0.6619991165002792
+Client 9: Acc: 0.10353866317169069, AUC: 0.37812578668927943
+Client 0: Loss: 2.2998332731864033
+Client 1: Loss: 2.319758827946767
+Client 2: Loss: 2.3062534085209507
+Client 3: Loss: 2.2588290882550077
+Client 4: Loss: 2.3148414929707846
+Client 5: Loss: 2.333431841532389
+Client 6: Loss: 2.3237251921014472
+Client 7: Loss: 2.308178613151329
+Client 8: Loss: 2.282830805211634
+Client 9: Loss: 2.3140173562815494
+Averaged Train Loss: 2.3039
+Averaged Test Accurancy: 0.0931
+Averaged Test AUC: 0.4882
+Std Test Accurancy: 0.1206
+Std Test AUC: 0.1761
+Epoch 1, Loss: 24.76487922668457
+[comm] round 0 bcast_bytes 205200 upload_bytes 20968
+------------------------- time cost ------------------------- 52.02580904960632
+Epoch 1, Loss: 25.269643783569336
+[comm] round 1 bcast_bytes 205200 upload_bytes 20968
+------------------------- time cost ------------------------- 30.01906657218933
+Epoch 1, Loss: 24.33670425415039
+[comm] round 2 bcast_bytes 205200 upload_bytes 20968
+------------------------- time cost ------------------------- 29.848472595214844
+Epoch 1, Loss: 24.550243377685547
+[comm] round 3 bcast_bytes 205200 upload_bytes 20968
+------------------------- time cost ------------------------- 29.974886417388916
+Epoch 1, Loss: 25.401334762573242
+[comm] round 4 bcast_bytes 205200 upload_bytes 20968
+------------------------- time cost ------------------------- 30.798892974853516
+Epoch 1, Loss: 23.622894287109375
+[comm] round 5 bcast_bytes 205200 upload_bytes 20968
+------------------------- time cost ------------------------- 29.292133808135986
+
+Best accuracy.
+0.09311471039125509
+
+Average time cost per round.
+29.986690473556518
+File path: ../results/Cifar10_FedRE_speed_p2_0.h5
+
+Average time cost: 205.56s.
+All done!

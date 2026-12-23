@@ -49,7 +49,7 @@ def run(args):
     else:
         print("Using single GPU or CPU")
 	
-    set_random_seed(2)
+    set_random_seed(args.seed)
     
     time_list = []
     reporter = MemReporter()
@@ -95,6 +95,10 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     # general
+    parser.add_argument('-seed', '--seed', type=int, default=2)
+    parser.add_argument('-bb', '--bcast_bits', type=int, default=32)
+    parser.add_argument('-workers', '--workers', type=int, default=1)
+    parser.add_argument('-sched', '--server_sched', type=str_to_bool, default=False)
     parser.add_argument('-go', "--goal", type=str, default="test", 
                         help="The goal for this experiment")
     parser.add_argument('-dev', "--device", type=str, default="cuda",
