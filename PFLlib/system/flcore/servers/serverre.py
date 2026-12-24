@@ -45,6 +45,7 @@ class FedRE(Server):
         self.algorithm = args.algorithm
         self.global_rounds = args.global_rounds
         self.bcast_bits = args.bcast_bits
+        self.post_test = args.post_test
         self.workers = args.workers
         self.server_sched = args.server_sched
         self.bcast_bytes = 0
@@ -70,6 +71,12 @@ class FedRE(Server):
                 for client in self.selected_clients:
                     client.train()
 
+            if self.post_test and i % self.eval_gap == 0:
+                rng = (torch.get_rng_state(), numpy.random.get_state())
+                _, n, c, _ = self.test_metrics()
+                print("[post] round {} acc {:.4f}".format(i, sum(c) / sum(n)))
+                torch.set_rng_state(rng[0])
+                numpy.random.set_state(rng[1])
             self.receive_entangle_rep()
             self.train_head()
             if self.server_sched:

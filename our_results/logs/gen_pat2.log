@@ -1,0 +1,39 @@
+Number of classes: 10
+Client 0	 Size of data: 4860	 Labels:  [0 1]
+		 Samples of labels:  [(0, 2907), (1, 1953)]
+--------------------------------------------------
+Client 1	 Size of data: 7140	 Labels:  [0 1]
+		 Samples of labels:  [(0, 3093), (1, 4047)]
+--------------------------------------------------
+Client 2	 Size of data: 2198	 Labels:  [2 3]
+		 Samples of labels:  [(2, 1135), (3, 1063)]
+--------------------------------------------------
+Client 3	 Size of data: 9802	 Labels:  [2 3]
+		 Samples of labels:  [(2, 4865), (3, 4937)]
+--------------------------------------------------
+Client 4	 Size of data: 3364	 Labels:  [4 5]
+		 Samples of labels:  [(4, 2031), (5, 1333)]
+--------------------------------------------------
+Client 5	 Size of data: 8636	 Labels:  [4 5]
+		 Samples of labels:  [(4, 3969), (5, 4667)]
+--------------------------------------------------
+Client 6	 Size of data: 2655	 Labels:  [6 7]
+		 Samples of labels:  [(6, 577), (7, 2078)]
+--------------------------------------------------
+Client 7	 Size of data: 9345	 Labels:  [6 7]
+		 Samples of labels:  [(6, 5423), (7, 3922)]
+--------------------------------------------------
+Client 8	 Size of data: 5075	 Labels:  [8 9]
+		 Samples of labels:  [(8, 2128), (9, 2947)]
+--------------------------------------------------
+Client 9	 Size of data: 6925	 Labels:  [8 9]
+		 Samples of labels:  [(8, 3872), (9, 3053)]
+--------------------------------------------------
+Total number of samples: 60000
+The number of train samples: [3645, 5355, 1648, 7351, 2523, 6477, 1991, 7008, 3806, 5193]
+The number of test samples: [1215, 1785, 550, 2451, 841, 2159, 664, 2337, 1269, 1732]
+
+Saving to disk.
+
+Finish generating dataset.
+

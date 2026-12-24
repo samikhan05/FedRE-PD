@@ -1,0 +1,121 @@
+diff --git a/PFLlib/system/flcore/servers/serverre.py b/PFLlib/system/flcore/servers/serverre.py
+index 9e726c3..2be2542 100644
+--- a/PFLlib/system/flcore/servers/serverre.py
++++ b/PFLlib/system/flcore/servers/serverre.py
+@@ -14,6 +14,17 @@ def custom_collate_fn(batch):
+     fused_protos, weight_label_tuples = zip(*batch)
+     return torch.stack(fused_protos, dim=0), weight_label_tuples
+ 
++def compress_tensor(t, bits):
++    if bits >= 32:
++        return t, 4 * t.numel()
++    if bits == 16:
++        return t.half().float(), 2 * t.numel()
++    sc = t.abs().max().clamp(min=1e-12) / 127
++    q = torch.round(t / sc).clamp(-127, 127)
++    return q * sc, t.numel() + 4
++
++from concurrent.futures import ThreadPoolExecutor
++
+ class FedRE(Server):
+     def __init__(self, args, times):
+         super().__init__(args, times)
+@@ -33,23 +44,44 @@ class FedRE(Server):
+         self.scheduler_h = StepLR(self.opt_h, step_size=50, gamma=0.5)
+         self.algorithm = args.algorithm
+         self.global_rounds = args.global_rounds
++        self.bcast_bits = args.bcast_bits
++        self.post_test = args.post_test
++        self.workers = args.workers
++        self.server_sched = args.server_sched
++        self.bcast_bytes = 0
++        self.upload_bytes = 0
+ 
+ 
+     def train(self):
+         for i in range(self.global_rounds+1):
+             s_t = time.time()
+             self.selected_clients = self.select_clients()
++            self.bcast_bytes = 0
++            self.upload_bytes = 0
+             self.send_models()
+             if i%self.eval_gap == 0:
+                 print(f"\n-------------Round number: {i}-------------")
+                 print("\nEvaluate personalized models")
+                 self.evaluate()  # Perform evaluation
+ 
+-            for client in self.selected_clients:
++            if self.workers > 1:
++                with ThreadPoolExecutor(max_workers=self.workers) as ex:
++                    list(ex.map(lambda c: c.train(), self.selected_clients))
++            else:
++                for client in self.selected_clients:
+                     client.train()
+ 
++            if self.post_test and i % self.eval_gap == 0:
++                rng = (torch.get_rng_state(), numpy.random.get_state())
++                _, n, c, _ = self.test_metrics()
++                print("[post] round {} acc {:.4f}".format(i, sum(c) / sum(n)))
++                torch.set_rng_state(rng[0])
++                numpy.random.set_state(rng[1])
+             self.receive_entangle_rep()
+             self.train_head()
++            if self.server_sched:
++                self.scheduler_h.step()
++            print(f"[comm] round {i} bcast_bytes {self.bcast_bytes} upload_bytes {self.upload_bytes}")
+             self.Budget.append(time.time() - s_t)
+             print('-'*25, 'time cost', '-'*25, self.Budget[-1])
+ 
+@@ -65,15 +97,24 @@ class FedRE(Server):
+         assert (len(self.clients) > 0)
+         for client in self.clients:
+             start_time = time.time()
+-            client.set_head_parameters(self.head)
++            for new_param, old_param in zip(self.head.parameters(), client.model.head.parameters()):
++                val, nbytes = compress_tensor(new_param.data, self.bcast_bits)
++                old_param.data = val.clone()
++                self.bcast_bytes += nbytes
+             client.send_time_cost['num_rounds'] += 1
+             client.send_time_cost['total_cost'] += 2 * (time.time() - start_time)
+ 
+     def receive_entangle_rep(self):
+         assert (len(self.selected_clients) > 0)
+         self.uploaded_entangle_rep = []
+-        for client in self.selected_clients:
+-            client_batchentangle_rep = client.entangle_rep()
++        if self.workers > 1:
++            with ThreadPoolExecutor(max_workers=self.workers) as ex:
++                all_reps = list(ex.map(lambda c: c.entangle_rep(), self.selected_clients))
++        else:
++            all_reps = [c.entangle_rep() for c in self.selected_clients]
++        for client_batchentangle_rep in all_reps:
++            for rep_t, tuples in client_batchentangle_rep:
++                self.upload_bytes += 4 * rep_t.numel() + 8 * len(tuples)
+             self.uploaded_entangle_rep.extend(client_batchentangle_rep)
+ 
+ 
+diff --git a/PFLlib/system/main.py b/PFLlib/system/main.py
+index 2d95875..e9c690c 100644
+--- a/PFLlib/system/main.py
++++ b/PFLlib/system/main.py
+@@ -49,7 +49,7 @@ def run(args):
+     else:
+         print("Using single GPU or CPU")
+ 	
+-    set_random_seed(2)
++    set_random_seed(args.seed)
+     
+     time_list = []
+     reporter = MemReporter()
+@@ -95,6 +95,11 @@ if __name__ == "__main__":
+ 
+     parser = argparse.ArgumentParser()
+     # general
++    parser.add_argument('-seed', '--seed', type=int, default=2)
++    parser.add_argument('-bb', '--bcast_bits', type=int, default=32)
++    parser.add_argument('-pt', '--post_test', type=str_to_bool, default=False)
++    parser.add_argument('-workers', '--workers', type=int, default=1)
++    parser.add_argument('-sched', '--server_sched', type=str_to_bool, default=False)
+     parser.add_argument('-go', "--goal", type=str, default="test", 
+                         help="The goal for this experiment")
+     parser.add_argument('-dev', "--device", type=str, default="cuda",

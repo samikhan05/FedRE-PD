@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.npz
+PFLlib/dataset/Cifar10/
+PFLlib/dataset/Cifar100/
+*.mp4
+*.webm
+*.zip

@@ -97,6 +97,7 @@ if __name__ == "__main__":
     # general
     parser.add_argument('-seed', '--seed', type=int, default=2)
     parser.add_argument('-bb', '--bcast_bits', type=int, default=32)
+    parser.add_argument('-pt', '--post_test', type=str_to_bool, default=False)
     parser.add_argument('-workers', '--workers', type=int, default=1)
     parser.add_argument('-sched', '--server_sched', type=str_to_bool, default=False)
     parser.add_argument('-go', "--goal", type=str, default="test", 

@@ -1,0 +1,800 @@
+==================================================
+Algorithm: FedRE
+Local batch size: 32
+Local epochs: 1
+Local learing rate: 0.008
+Local learing rate decay: False
+Total number of clients: 10
+Clients join in each round: 1.0
+Clients randomly join: False
+Client drop rate: 0.0
+Client select regarding time: False
+Running times: 1
+Dataset: Cifar10
+Number of classes: 10
+Backbone: cnn
+Using device: cpu
+Using DP: False
+Auto break: 1
+DLG attack: False
+Total number of new clients: 0
+Fine tuning epoches on new clients: 0
+==================================================
+0
+Using single GPU or CPU
+
+============= Running time: 0th =============
+Creating server and clients ...
+FedAvgCNN(
+  (conv1): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (conv2): Sequential(
+    (0): Conv2d(32, 64, kernel_size=(5, 5), stride=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): MaxPool2d(kernel_size=(2, 2), stride=(2, 2), padding=0, dilation=1, ceil_mode=False)
+  )
+  (fc1): Sequential(
+    (0): Linear(in_features=1600, out_features=512, bias=True)
+    (1): ReLU(inplace=True)
+  )
+  (fc): Linear(in_features=512, out_features=10, bias=True)
+)
+
+Join ratio / total clients: 1.0 / 10
+Finished creating server and clients.
+
+-------------Round number: 0-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.011522633744855968, AUC: 0.6140674129395362
+Client 1: Acc: 0.008963585434173669, AUC: 0.6575178393797607
+Client 2: Acc: 0.00909090909090909, AUC: 0.6099335169880624
+Client 3: Acc: 0.00897592819257446, AUC: 0.6277948002990164
+Client 4: Acc: 0.4661117717003567, AUC: 0.7221687309884222
+Client 5: Acc: 0.381194997684113, AUC: 0.6557260404024845
+Client 6: Acc: 0.0, AUC: 0.42569751899162916
+Client 7: Acc: 0.0, AUC: 0.26345953780762355
+Client 8: Acc: 0.0, AUC: 0.18327464048951342
+Client 9: Acc: 0.0, AUC: 0.15658100090020094
+Client 0: Loss: 2.2934647956780627
+Client 1: Loss: 2.287734415716754
+Client 2: Loss: 2.293412970561607
+Client 3: Loss: 2.2931141697163144
+Client 4: Loss: 2.2663686917378354
+Client 5: Loss: 2.279323941410178
+Client 6: Loss: 2.3157979980591805
+Client 7: Loss: 2.33115479608649
+Client 8: Loss: 2.3380541134688815
+Client 9: Loss: 2.342182097611604
+Averaged Train Loss: 2.3054
+Averaged Test Accurancy: 0.0848
+Averaged Test AUC: 0.4812
+Std Test Accurancy: 0.1687
+Std Test AUC: 0.2047
+Client 0: Acc: 0.7061728395061728, AUC: 0.9577208758827414
+Client 1: Acc: 0.7484593837535014, AUC: 0.9589830354799872
+Client 2: Acc: 0.4672727272727273, AUC: 0.944934435261708
+Client 3: Acc: 0.6438188494492044, AUC: 0.9470088553177063
+Client 4: Acc: 0.5802615933412604, AUC: 0.946774415763403
+Client 5: Acc: 0.6558591940713293, AUC: 0.9500163271760608
+Client 6: Acc: 0.7816265060240963, AUC: 0.9684226363284465
+Client 7: Acc: 0.7021822849807445, AUC: 0.9527819549453442
+Client 8: Acc: 0.6721828211189913, AUC: 0.9480826555867494
+Client 9: Acc: 0.7107390300230947, AUC: 0.9560868496877742
+[post] round 0 acc 0.6783
+Epoch 1, Loss: 10.111458778381348
+[comm] round 0 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 137.80732679367065
+Epoch 1, Loss: 7.5384440422058105
+[comm] round 1 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 85.03403210639954
+Epoch 1, Loss: 10.6760892868042
+[comm] round 2 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 89.19403624534607
+Epoch 1, Loss: 12.799818992614746
+[comm] round 3 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 91.05989146232605
+Epoch 1, Loss: 9.346537590026855
+[comm] round 4 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 104.38685870170593
+Epoch 1, Loss: 8.132336616516113
+[comm] round 5 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 92.13105869293213
+Epoch 1, Loss: 10.519083976745605
+[comm] round 6 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 89.57474899291992
+Epoch 1, Loss: 9.475675582885742
+[comm] round 7 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 90.6011643409729
+Epoch 1, Loss: 7.609726905822754
+[comm] round 8 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 95.56092238426208
+Epoch 1, Loss: 9.060148239135742
+[comm] round 9 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 102.03023505210876
+
+-------------Round number: 10-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.43292181069958846, AUC: 0.9546763610635988
+Client 1: Acc: 0.5876750700280112, AUC: 0.9731617614366007
+Client 2: Acc: 0.4709090909090909, AUC: 0.9482196510560147
+Client 3: Acc: 0.6185230518155854, AUC: 0.9654432091348655
+Client 4: Acc: 0.7562425683709869, AUC: 0.9650300862662005
+Client 5: Acc: 0.8063918480778138, AUC: 0.9778106299772769
+Client 6: Acc: 0.5105421686746988, AUC: 0.948408342204158
+Client 7: Acc: 0.8061617458279846, AUC: 0.9840749364636182
+Client 8: Acc: 0.5634357762017337, AUC: 0.9729318112177608
+Client 9: Acc: 0.46016166281755194, AUC: 0.9601450322122601
+Client 0: Loss: 1.9053269403170696
+Client 1: Loss: 1.3974383673268165
+Client 2: Loss: 0.8368575631403455
+Client 3: Loss: 0.8157596318742594
+Client 4: Loss: 0.5658380289872488
+Client 5: Loss: 0.4762299799978143
+Client 6: Loss: 0.878451495401321
+Client 7: Loss: 0.4178179625983108
+Client 8: Loss: 1.6361869371543496
+Client 9: Loss: 1.953840638384407
+Averaged Train Loss: 1.0521
+Averaged Test Accurancy: 0.6307
+Averaged Test AUC: 0.9688
+Std Test Accurancy: 0.1354
+Std Test AUC: 0.0116
+Client 0: Acc: 0.8378600823045268, AUC: 0.9814250688223152
+Client 1: Acc: 0.8661064425770308, AUC: 0.9851351085096348
+Client 2: Acc: 0.649090909090909, AUC: 0.9508800734618916
+Client 3: Acc: 0.733578131374949, AUC: 0.9667307413342678
+Client 4: Acc: 0.7835909631391201, AUC: 0.9669370762429956
+Client 5: Acc: 0.8063918480778138, AUC: 0.9758593304191606
+Client 6: Acc: 0.8237951807228916, AUC: 0.9810786821986742
+Client 7: Acc: 0.8853230637569534, AUC: 0.9880956064701064
+Client 8: Acc: 0.8368794326241135, AUC: 0.9831594696261687
+Client 9: Acc: 0.8585450346420324, AUC: 0.9864092026732235
+[post] round 10 acc 0.8188
+Epoch 1, Loss: 7.782063007354736
+[comm] round 10 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 132.13115453720093
+Epoch 1, Loss: 9.288965225219727
+[comm] round 11 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 88.80037069320679
+Epoch 1, Loss: 9.578763008117676
+[comm] round 12 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 88.13990187644958
+Epoch 1, Loss: 9.466483116149902
+[comm] round 13 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 92.17142724990845
+Epoch 1, Loss: 8.016847610473633
+[comm] round 14 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 74.32207822799683
+Epoch 1, Loss: 8.97512149810791
+[comm] round 15 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 78.90371823310852
+Epoch 1, Loss: 10.052755355834961
+[comm] round 16 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 86.14531302452087
+Epoch 1, Loss: 8.047012329101562
+[comm] round 17 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 89.94063234329224
+Epoch 1, Loss: 8.432107925415039
+[comm] round 18 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 116.86115646362305
+Epoch 1, Loss: 9.334695816040039
+[comm] round 19 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 100.01676797866821
+
+-------------Round number: 20-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.7884773662551441, AUC: 0.9833464862515313
+Client 1: Acc: 0.8733893557422969, AUC: 0.9881236677677607
+Client 2: Acc: 0.5327272727272727, AUC: 0.957105968778696
+Client 3: Acc: 0.5095879232966136, AUC: 0.9597553547328999
+Client 4: Acc: 0.6944114149821641, AUC: 0.9679404492540997
+Client 5: Acc: 0.6447429365446966, AUC: 0.9743181827770807
+Client 6: Acc: 0.7906626506024096, AUC: 0.989613574781052
+Client 7: Acc: 0.8108686350021395, AUC: 0.9853243840938585
+Client 8: Acc: 0.6493301812450749, AUC: 0.9779466288062808
+Client 9: Acc: 0.5790993071593533, AUC: 0.9676025437936804
+Client 0: Loss: 0.42996340396657456
+Client 1: Loss: 0.31345809496448424
+Client 2: Loss: 1.3305898682743895
+Client 3: Loss: 1.1364240076344085
+Client 4: Loss: 0.6902695030738146
+Client 5: Loss: 0.8136971215210339
+Client 6: Loss: 0.741881529169698
+Client 7: Loss: 0.45191455928430163
+Client 8: Loss: 0.9423168258646787
+Client 9: Loss: 1.309644588717708
+Averaged Train Loss: 0.7963
+Averaged Test Accurancy: 0.6853
+Averaged Test AUC: 0.9752
+Std Test Accurancy: 0.1189
+Std Test AUC: 0.0111
+Client 0: Acc: 0.8699588477366255, AUC: 0.987327737227651
+Client 1: Acc: 0.9058823529411765, AUC: 0.9912849148373947
+Client 2: Acc: 0.7145454545454546, AUC: 0.9633671258034894
+Client 3: Acc: 0.7866177070583436, AUC: 0.9734668952513743
+Client 4: Acc: 0.8038049940546967, AUC: 0.9781458854401575
+Client 5: Acc: 0.8276980083371931, AUC: 0.9791995900793034
+Client 6: Acc: 0.8298192771084337, AUC: 0.9881191432396251
+Client 7: Acc: 0.9157038938810441, AUC: 0.9924288748851801
+Client 8: Acc: 0.8873128447596532, AUC: 0.9902095106487165
+Client 9: Acc: 0.8943418013856813, AUC: 0.9919619728801867
+[post] round 20 acc 0.8548
+Epoch 1, Loss: 10.061845779418945
+[comm] round 20 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 159.9637496471405
+Epoch 1, Loss: 9.03622055053711
+[comm] round 21 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 97.01195764541626
+Epoch 1, Loss: 9.590852737426758
+[comm] round 22 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 98.18419337272644
+Epoch 1, Loss: 9.5255126953125
+[comm] round 23 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 90.86034440994263
+Epoch 1, Loss: 8.666208267211914
+[comm] round 24 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 100.03585362434387
+Epoch 1, Loss: 7.69113302230835
+[comm] round 25 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 92.48660850524902
+Epoch 1, Loss: 7.7878241539001465
+[comm] round 26 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 100.59613823890686
+Epoch 1, Loss: 8.355103492736816
+[comm] round 27 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 98.16172480583191
+Epoch 1, Loss: 8.105896949768066
+[comm] round 28 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 99.58205032348633
+Epoch 1, Loss: 6.74648904800415
+[comm] round 29 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 98.9923689365387
+
+-------------Round number: 30-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.8872427983539095, AUC: 0.9905468339853343
+Client 1: Acc: 0.9070028011204482, AUC: 0.9925110261969712
+Client 2: Acc: 0.6472727272727272, AUC: 0.9658868686868687
+Client 3: Acc: 0.7784577723378213, AUC: 0.9773654937375488
+Client 4: Acc: 0.8180737217598097, AUC: 0.9825541600705928
+Client 5: Acc: 0.8550254747568319, AUC: 0.9867391126554648
+Client 6: Acc: 0.8298192771084337, AUC: 0.991185878050354
+Client 7: Acc: 0.8378262729995721, AUC: 0.9880337805247295
+Client 8: Acc: 0.817966903073286, AUC: 0.9879075423322955
+Client 9: Acc: 0.8752886836027713, AUC: 0.9908366476018445
+Client 0: Loss: 0.23851977585427528
+Client 1: Loss: 0.2178227530937352
+Client 2: Loss: 0.6335079167403427
+Client 3: Loss: 0.4579363967653966
+Client 4: Loss: 0.3902326340858753
+Client 5: Loss: 0.3410346018943456
+Client 6: Loss: 0.4673400083857198
+Client 7: Loss: 0.38330557244961666
+Client 8: Loss: 0.3990474821273553
+Client 9: Loss: 0.2867037476396855
+Averaged Train Loss: 0.3614
+Averaged Test Accurancy: 0.8370
+Averaged Test AUC: 0.9862
+Std Test Accurancy: 0.0693
+Std Test AUC: 0.0078
+Client 0: Acc: 0.8855967078189301, AUC: 0.9906263159974484
+Client 1: Acc: 0.9238095238095239, AUC: 0.9943478916621115
+Client 2: Acc: 0.7654545454545455, AUC: 0.9688528925619834
+Client 3: Acc: 0.7560179518563851, AUC: 0.9757725234811748
+Client 4: Acc: 0.8061831153388823, AUC: 0.9792956720486231
+Client 5: Acc: 0.8499305233904585, AUC: 0.9830646577863705
+Client 6: Acc: 0.9051204819277109, AUC: 0.9887610179674521
+Client 7: Acc: 0.9439452289259734, AUC: 0.9951320866870959
+Client 8: Acc: 0.8841607565011821, AUC: 0.9901721829246154
+Client 9: Acc: 0.9076212471131639, AUC: 0.9933477949224873
+[post] round 30 acc 0.8674
+Epoch 1, Loss: 7.59473180770874
+[comm] round 30 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 151.37223601341248
+Epoch 1, Loss: 8.286982536315918
+[comm] round 31 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 99.55383896827698
+Epoch 1, Loss: 7.651461601257324
+[comm] round 32 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 90.8551287651062
+Epoch 1, Loss: 7.976412773132324
+[comm] round 33 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 89.1608338356018
+Epoch 1, Loss: 6.875713348388672
+[comm] round 34 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 89.56668329238892
+Epoch 1, Loss: 7.8223419189453125
+[comm] round 35 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 104.17351961135864
+Epoch 1, Loss: 8.163992881774902
+[comm] round 36 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 91.00509762763977
+Epoch 1, Loss: 7.618684768676758
+[comm] round 37 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 101.4483585357666
+Epoch 1, Loss: 6.620693206787109
+[comm] round 38 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 102.4095573425293
+Epoch 1, Loss: 6.524499893188477
+[comm] round 39 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 94.21934866905212
+
+-------------Round number: 40-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.9053497942386831, AUC: 0.9923416522248
+Client 1: Acc: 0.9305322128851541, AUC: 0.9943113803255506
+Client 2: Acc: 0.6945454545454546, AUC: 0.9681781450872359
+Client 3: Acc: 0.7870257037943696, AUC: 0.9790931404630907
+Client 4: Acc: 0.7348394768133175, AUC: 0.9784918111283446
+Client 5: Acc: 0.6956924502084298, AUC: 0.9748470907937585
+Client 6: Acc: 0.911144578313253, AUC: 0.9907997955678134
+Client 7: Acc: 0.944801026957638, AUC: 0.9963498889543767
+Client 8: Acc: 0.8557919621749409, AUC: 0.9892306411074563
+Client 9: Acc: 0.9214780600461894, AUC: 0.9949567041266422
+Client 0: Loss: 0.19254136276719844
+Client 1: Loss: 0.15600417088159543
+Client 2: Loss: 0.5826427644374323
+Client 3: Loss: 0.41650263665805215
+Client 4: Loss: 0.5297490060329437
+Client 5: Loss: 0.6640985449499422
+Client 6: Loss: 0.22097950044178194
+Client 7: Loss: 0.11199366543697167
+Client 8: Loss: 0.31357342528842264
+Client 9: Loss: 0.1722666308927683
+Averaged Train Loss: 0.3223
+Averaged Test Accurancy: 0.8456
+Averaged Test AUC: 0.9868
+Std Test Accurancy: 0.0955
+Std Test AUC: 0.0094
+Client 0: Acc: 0.908641975308642, AUC: 0.9930426143259554
+Client 1: Acc: 0.9316526610644258, AUC: 0.9951586734911828
+Client 2: Acc: 0.7618181818181818, AUC: 0.9700135904499542
+Client 3: Acc: 0.8212974296205631, AUC: 0.9812413794991286
+Client 4: Acc: 0.8287752675386445, AUC: 0.9842060259249468
+Client 5: Acc: 0.8679944418712366, AUC: 0.9878985578809296
+Client 6: Acc: 0.9141566265060241, AUC: 0.9902667900517734
+Client 7: Acc: 0.9469405220367993, AUC: 0.9963237466905369
+Client 8: Acc: 0.900709219858156, AUC: 0.992858261111777
+Client 9: Acc: 0.9162817551963048, AUC: 0.994779545585193
+[post] round 40 acc 0.8878
+Epoch 1, Loss: 6.500164031982422
+[comm] round 40 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 143.52354764938354
+Epoch 1, Loss: 6.903254508972168
+[comm] round 41 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 90.45385003089905
+Epoch 1, Loss: 7.753626346588135
+[comm] round 42 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 90.29900789260864
+Epoch 1, Loss: 6.989770412445068
+[comm] round 43 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 95.11781668663025
+Epoch 1, Loss: 7.245063304901123
+[comm] round 44 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 78.20915484428406
+Epoch 1, Loss: 7.519721984863281
+[comm] round 45 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 95.65310311317444
+Epoch 1, Loss: 7.776001930236816
+[comm] round 46 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 95.63653469085693
+Epoch 1, Loss: 7.163549900054932
+[comm] round 47 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 91.61036252975464
+Epoch 1, Loss: 6.62619686126709
+[comm] round 48 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 93.17926692962646
+Epoch 1, Loss: 8.82492446899414
+[comm] round 49 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 95.51682114601135
+
+-------------Round number: 50-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.9135802469135802, AUC: 0.9930044539280938
+Client 1: Acc: 0.9366946778711485, AUC: 0.9953726152770477
+Client 2: Acc: 0.7145454545454546, AUC: 0.9702637281910008
+Client 3: Acc: 0.8294573643410853, AUC: 0.9834943319637449
+Client 4: Acc: 0.8145065398335315, AUC: 0.9845305865388406
+Client 5: Acc: 0.8295507179249653, AUC: 0.9854633188697364
+Client 6: Acc: 0.8614457831325302, AUC: 0.9929965847325043
+Client 7: Acc: 0.9311082584510055, AUC: 0.9958659417386387
+Client 8: Acc: 0.7336485421591804, AUC: 0.9808888952366719
+Client 9: Acc: 0.714203233256351, AUC: 0.9827812490925393
+Client 0: Loss: 0.17482930556994625
+Client 1: Loss: 0.12632797778344262
+Client 2: Loss: 0.545708954334259
+Client 3: Loss: 0.31919967145638695
+Client 4: Loss: 0.32044355991559154
+Client 5: Loss: 0.31342640548649403
+Client 6: Loss: 0.30186749429952714
+Client 7: Loss: 0.137288844485057
+Client 8: Loss: 0.6128222165723979
+Client 9: Loss: 0.7740665445173228
+Averaged Train Loss: 0.3402
+Averaged Test Accurancy: 0.8398
+Averaged Test AUC: 0.9876
+Std Test Accurancy: 0.0811
+Std Test AUC: 0.0076
+Client 0: Acc: 0.8798353909465021, AUC: 0.9927036867686159
+Client 1: Acc: 0.9394957983193277, AUC: 0.9959156473046735
+Client 2: Acc: 0.7654545454545455, AUC: 0.9710806244260789
+Client 3: Acc: 0.835577315381477, AUC: 0.9844869686574944
+Client 4: Acc: 0.835909631391201, AUC: 0.9840467304445553
+Client 5: Acc: 0.8545622973598889, AUC: 0.9878041393914392
+Client 6: Acc: 0.9246987951807228, AUC: 0.9919625792325929
+Client 7: Acc: 0.9439452289259734, AUC: 0.9968999140478986
+Client 8: Acc: 0.9164696611505122, AUC: 0.9945278660430108
+Client 9: Acc: 0.9203233256351039, AUC: 0.995757306650879
+[post] round 50 acc 0.8892
+Epoch 1, Loss: 6.636713981628418
+[comm] round 50 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 151.790358543396
+Epoch 1, Loss: 6.748776435852051
+[comm] round 51 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 96.25740480422974
+Epoch 1, Loss: 6.780941009521484
+[comm] round 52 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 91.58091878890991
+Epoch 1, Loss: 6.70416259765625
+[comm] round 53 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 86.06596612930298
+Epoch 1, Loss: 6.060614109039307
+[comm] round 54 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 79.91816282272339
+Epoch 1, Loss: 5.820880889892578
+[comm] round 55 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 76.17111921310425
+Epoch 1, Loss: 7.23757791519165
+[comm] round 56 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 73.55183219909668
+Epoch 1, Loss: 6.55802583694458
+[comm] round 57 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 72.59289407730103
+Epoch 1, Loss: 5.955650329589844
+[comm] round 58 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 74.75712728500366
+Epoch 1, Loss: 5.483572483062744
+[comm] round 59 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 75.11565351486206
+
+-------------Round number: 60-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.9152263374485596, AUC: 0.9930706136711319
+Client 1: Acc: 0.9400560224089636, AUC: 0.9958289198032153
+Client 2: Acc: 0.7818181818181819, AUC: 0.9726670339761249
+Client 3: Acc: 0.8339453284373725, AUC: 0.9848533130679603
+Client 4: Acc: 0.8299643281807372, AUC: 0.9851407479252705
+Client 5: Acc: 0.8865215377489578, AUC: 0.989508570712643
+Client 6: Acc: 0.9216867469879518, AUC: 0.9905344268640829
+Client 7: Acc: 0.9392383397518186, AUC: 0.996964730586882
+Client 8: Acc: 0.9235618597320725, AUC: 0.99448274158541
+Client 9: Acc: 0.9312933025404158, AUC: 0.9958565717336899
+Client 0: Loss: 0.15676953491911425
+Client 1: Loss: 0.10461309159587244
+Client 2: Loss: 0.4181952394691168
+Client 3: Loss: 0.26988635843367553
+Client 4: Loss: 0.2725960153799791
+Client 5: Loss: 0.2045512332922161
+Client 6: Loss: 0.17320012337257784
+Client 7: Loss: 0.09088917818668907
+Client 8: Loss: 0.15267744496212168
+Client 9: Loss: 0.12342520261666289
+Averaged Train Loss: 0.1781
+Averaged Test Accurancy: 0.8977
+Averaged Test AUC: 0.9913
+Std Test Accurancy: 0.0528
+Std Test AUC: 0.0071
+Client 0: Acc: 0.9218106995884774, AUC: 0.9948396905771291
+Client 1: Acc: 0.938375350140056, AUC: 0.9962541530773529
+Client 2: Acc: 0.7890909090909091, AUC: 0.9726784205693296
+Client 3: Acc: 0.8302733578131375, AUC: 0.9849391793740939
+Client 4: Acc: 0.845422116527943, AUC: 0.9858973229090622
+Client 5: Acc: 0.8855951829550718, AUC: 0.9908325629800049
+Client 6: Acc: 0.9246987951807228, AUC: 0.9930616038450992
+Client 7: Acc: 0.9499358151476252, AUC: 0.9976850364184113
+Client 8: Acc: 0.9219858156028369, AUC: 0.99483345659762
+Client 9: Acc: 0.9157043879907621, AUC: 0.9952902051735184
+[post] round 60 acc 0.8983
+Epoch 1, Loss: 5.266323089599609
+[comm] round 60 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 142.24337649345398
+Epoch 1, Loss: 6.1543169021606445
+[comm] round 61 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 80.07665944099426
+Epoch 1, Loss: 7.206868648529053
+[comm] round 62 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 80.93064141273499
+Epoch 1, Loss: 6.939711570739746
+[comm] round 63 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 80.71301603317261
+Epoch 1, Loss: 5.489340782165527
+[comm] round 64 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 80.77620267868042
+Epoch 1, Loss: 6.822583198547363
+[comm] round 65 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 85.13843178749084
+Epoch 1, Loss: 6.831131935119629
+[comm] round 66 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 98.64999318122864
+Epoch 1, Loss: 6.781345367431641
+[comm] round 67 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 83.33402299880981
+Epoch 1, Loss: 5.340219497680664
+[comm] round 68 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 84.18444442749023
+Epoch 1, Loss: 6.253705024719238
+[comm] round 69 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 97.84721970558167
+
+-------------Round number: 70-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.9053497942386831, AUC: 0.9923340502520507
+Client 1: Acc: 0.9333333333333333, AUC: 0.9950066998476952
+Client 2: Acc: 0.7981818181818182, AUC: 0.9732073461891644
+Client 3: Acc: 0.8384332925336597, AUC: 0.9854601386227126
+Client 4: Acc: 0.845422116527943, AUC: 0.9863442614117381
+Client 5: Acc: 0.8786475220009263, AUC: 0.989305467269143
+Client 6: Acc: 0.7545180722891566, AUC: 0.9719560974822987
+Client 7: Acc: 0.928540864356012, AUC: 0.9962988657654971
+Client 8: Acc: 0.913317572892041, AUC: 0.994112569238271
+Client 9: Acc: 0.9336027713625866, AUC: 0.9954728084788382
+Client 0: Loss: 0.16237335124638227
+Client 1: Loss: 0.10492887602237884
+Client 2: Loss: 0.39352184329547135
+Client 3: Loss: 0.23723565751288134
+Client 4: Loss: 0.2465761892306499
+Client 5: Loss: 0.17805731158224072
+Client 6: Loss: 0.48364831555274224
+Client 7: Loss: 0.0969588301148793
+Client 8: Loss: 0.15471749610693777
+Client 9: Loss: 0.11323358834847624
+Averaged Train Loss: 0.1808
+Averaged Test Accurancy: 0.8875
+Averaged Test AUC: 0.9903
+Std Test Accurancy: 0.0589
+Std Test AUC: 0.0085
+Client 0: Acc: 0.922633744855967, AUC: 0.9952718740180001
+Client 1: Acc: 0.9450980392156862, AUC: 0.9968273148039172
+Client 2: Acc: 0.7909090909090909, AUC: 0.9727004591368227
+Client 3: Acc: 0.820889432884537, AUC: 0.9846559084184473
+Client 4: Acc: 0.845422116527943, AUC: 0.9858473663382886
+Client 5: Acc: 0.8823529411764706, AUC: 0.9906110454281656
+Client 6: Acc: 0.9307228915662651, AUC: 0.9928264765890872
+Client 7: Acc: 0.9495079161317929, AUC: 0.997534977789553
+Client 8: Acc: 0.9219858156028369, AUC: 0.9948749931778582
+Client 9: Acc: 0.9133949191685913, AUC: 0.9955175148053131
+[post] round 70 acc 0.8972
+Epoch 1, Loss: 7.644460201263428
+[comm] round 70 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 150.06582403182983
+Epoch 1, Loss: 6.252303123474121
+[comm] round 71 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 78.65503573417664
+Epoch 1, Loss: 5.938951015472412
+[comm] round 72 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 80.17000341415405
+Epoch 1, Loss: 6.7553863525390625
+[comm] round 73 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 89.91164326667786
+Epoch 1, Loss: 5.861316204071045
+[comm] round 74 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 78.39992189407349
+Epoch 1, Loss: 6.005328178405762
+[comm] round 75 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 77.82348251342773
+Epoch 1, Loss: 7.361468315124512
+[comm] round 76 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 66.00658798217773
+Epoch 1, Loss: 6.77244234085083
+[comm] round 77 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 68.38739275932312
+Epoch 1, Loss: 5.8069000244140625
+[comm] round 78 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 66.708988904953
+Epoch 1, Loss: 7.214496612548828
+[comm] round 79 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 77.54505801200867
+
+-------------Round number: 80-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.9234567901234568, AUC: 0.9932080513170795
+Client 1: Acc: 0.9221288515406163, AUC: 0.9947432742160044
+Client 2: Acc: 0.7418181818181818, AUC: 0.9711026629935722
+Client 3: Acc: 0.8433292533659731, AUC: 0.9862500808955857
+Client 4: Acc: 0.8466111771700356, AUC: 0.9870625049387096
+Client 5: Acc: 0.8948587308939324, AUC: 0.9903252632341482
+Client 6: Acc: 0.9141566265060241, AUC: 0.993366286430864
+Client 7: Acc: 0.9473684210526315, AUC: 0.9969914526596865
+Client 8: Acc: 0.9141055949566588, AUC: 0.9943538539909166
+Client 9: Acc: 0.9387990762124712, AUC: 0.9962114814439484
+Client 0: Loss: 0.12433265871574394
+Client 1: Loss: 0.11411539590108895
+Client 2: Loss: 0.4395549084041633
+Client 3: Loss: 0.20376084949902573
+Client 4: Loss: 0.22047207408990616
+Client 5: Loss: 0.1370931313105739
+Client 6: Loss: 0.17402713595619124
+Client 7: Loss: 0.06603911954518323
+Client 8: Loss: 0.12540595913779432
+Client 9: Loss: 0.08626954638065747
+Averaged Train Loss: 0.1435
+Averaged Test Accurancy: 0.8994
+Averaged Test AUC: 0.9917
+Std Test Accurancy: 0.0592
+Std Test AUC: 0.0073
+Client 0: Acc: 0.928395061728395, AUC: 0.995420074853088
+Client 1: Acc: 0.9389355742296919, AUC: 0.9968331036118151
+Client 2: Acc: 0.7909090909090909, AUC: 0.9733344352617079
+Client 3: Acc: 0.835985312117503, AUC: 0.9868880069767274
+Client 4: Acc: 0.8561236623067776, AUC: 0.9868724186159548
+Client 5: Acc: 0.887911069939787, AUC: 0.9918055906853835
+Client 6: Acc: 0.927710843373494, AUC: 0.994235476040709
+Client 7: Acc: 0.9572100984167736, AUC: 0.9979263590127062
+Client 8: Acc: 0.9235618597320725, AUC: 0.9950156103714218
+Client 9: Acc: 0.9422632794457275, AUC: 0.9966137643038021
+[post] round 80 acc 0.9053
+Epoch 1, Loss: 6.586653232574463
+[comm] round 80 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 5326.074967384338
+Epoch 1, Loss: 6.43840217590332
+[comm] round 81 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 84.61049008369446
+Epoch 1, Loss: 6.466473579406738
+[comm] round 82 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 84.78702664375305
+Epoch 1, Loss: 7.147684574127197
+[comm] round 83 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 83.16973209381104
+Epoch 1, Loss: 6.9853081703186035
+[comm] round 84 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 73.71861505508423
+Epoch 1, Loss: 6.882505416870117
+[comm] round 85 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 71.04288935661316
+Epoch 1, Loss: 4.88356876373291
+[comm] round 86 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 79.5413429737091
+Epoch 1, Loss: 5.5494208335876465
+[comm] round 87 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 82.76400637626648
+Epoch 1, Loss: 6.521756172180176
+[comm] round 88 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 72.70793795585632
+Epoch 1, Loss: 5.667041301727295
+[comm] round 89 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 65.74496626853943
+
+-------------Round number: 90-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.9193415637860082, AUC: 0.9935639892292841
+Client 1: Acc: 0.9361344537815126, AUC: 0.9955637156823512
+Client 2: Acc: 0.7909090909090909, AUC: 0.9734953168044078
+Client 3: Acc: 0.8363933088535291, AUC: 0.9869992401409898
+Client 4: Acc: 0.8573127229488704, AUC: 0.9876747085748883
+Client 5: Acc: 0.8564150069476609, AUC: 0.9883297936530514
+Client 6: Acc: 0.8057228915662651, AUC: 0.9758716089256625
+Client 7: Acc: 0.9212665810868635, AUC: 0.9959427206520486
+Client 8: Acc: 0.9259259259259259, AUC: 0.9950055367157495
+Client 9: Acc: 0.9382217090069284, AUC: 0.9958282737772467
+Client 0: Loss: 0.11488908140269001
+Client 1: Loss: 0.07214593356419466
+Client 2: Loss: 0.34165018475523184
+Client 3: Loss: 0.1596845626408096
+Client 4: Loss: 0.19712271694189462
+Client 5: Loss: 0.18507096985594765
+Client 6: Loss: 0.35901358339094347
+Client 7: Loss: 0.1018838674706071
+Client 8: Loss: 0.0921149427481627
+Client 9: Loss: 0.08244814009716113
+Averaged Train Loss: 0.1432
+Averaged Test Accurancy: 0.8886
+Averaged Test AUC: 0.9909
+Std Test Accurancy: 0.0532
+Std Test AUC: 0.0078
+Client 0: Acc: 0.9325102880658436, AUC: 0.9953231308837669
+Client 1: Acc: 0.9417366946778711, AUC: 0.9970329918459758
+Client 2: Acc: 0.7945454545454546, AUC: 0.9742018365472912
+Client 3: Acc: 0.8384332925336597, AUC: 0.9876171076310702
+Client 4: Acc: 0.8573127229488704, AUC: 0.9877219945113752
+Client 5: Acc: 0.8967114404817045, AUC: 0.9914474154207822
+Client 6: Acc: 0.9246987951807228, AUC: 0.9920021451266914
+Client 7: Acc: 0.9533590072742832, AUC: 0.997723486907639
+Client 8: Acc: 0.9227738376674547, AUC: 0.9955546199475355
+Client 9: Acc: 0.9359122401847575, AUC: 0.9967716624560493
+[post] round 90 acc 0.9063
+Epoch 1, Loss: 6.700374603271484
+[comm] round 90 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 93.77177023887634
+Epoch 1, Loss: 6.169346332550049
+[comm] round 91 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 60.4913489818573
+Epoch 1, Loss: 5.210254669189453
+[comm] round 92 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 59.45543646812439
+Epoch 1, Loss: 6.44699239730835
+[comm] round 93 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 57.87880730628967
+Epoch 1, Loss: 6.339087963104248
+[comm] round 94 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 60.24940252304077
+Epoch 1, Loss: 6.707235336303711
+[comm] round 95 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 66.27923631668091
+Epoch 1, Loss: 6.9214019775390625
+[comm] round 96 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 59.14863681793213
+Epoch 1, Loss: 6.873668670654297
+[comm] round 97 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 63.245405435562134
+Epoch 1, Loss: 8.38290786743164
+[comm] round 98 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 61.77962684631348
+Epoch 1, Loss: 6.424989223480225
+[comm] round 99 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 62.75895929336548
+
+-------------Round number: 100-------------
+
+Evaluate personalized models
+Client 0: Acc: 0.8650205761316873, AUC: 0.9895031057069363
+Client 1: Acc: 0.9198879551820728, AUC: 0.9946610801183218
+Client 2: Acc: 0.7854545454545454, AUC: 0.9742688705234159
+Client 3: Acc: 0.8376172990616075, AUC: 0.98733773002113
+Client 4: Acc: 0.8620689655172413, AUC: 0.9877276499722175
+Client 5: Acc: 0.8828161185734136, AUC: 0.9898458051433596
+Client 6: Acc: 0.9141566265060241, AUC: 0.9892330365639264
+Client 7: Acc: 0.9507916131792897, AUC: 0.9971440237940579
+Client 8: Acc: 0.9267139479905437, AUC: 0.9952232932726126
+Client 9: Acc: 0.9387990762124712, AUC: 0.9963606383426346
+Client 0: Loss: 0.2400894739986521
+Client 1: Loss: 0.10633684982528943
+Client 2: Loss: 0.32116157313187915
+Client 3: Loss: 0.12491835019343805
+Client 4: Loss: 0.18387908192399222
+Client 5: Loss: 0.08948613554792534
+Client 6: Loss: 0.14250540306731577
+Client 7: Loss: 0.045789635793378226
+Client 8: Loss: 0.08151977823384232
+Client 9: Loss: 0.06257005229040428
+Averaged Train Loss: 0.1149
+Averaged Test Accurancy: 0.8958
+Averaged Test AUC: 0.9916
+Std Test Accurancy: 0.0490
+Std Test AUC: 0.0063
+Client 0: Acc: 0.9333333333333333, AUC: 0.9960103191135047
+Client 1: Acc: 0.9450980392156862, AUC: 0.9973854814256857
+Client 2: Acc: 0.8, AUC: 0.974613406795225
+Client 3: Acc: 0.8400652794777642, AUC: 0.9882081933416613
+Client 4: Acc: 0.8478002378121284, AUC: 0.9880925842926801
+Client 5: Acc: 0.8906901343214451, AUC: 0.9918524662116606
+Client 6: Acc: 0.947289156626506, AUC: 0.9945585555071693
+Client 7: Acc: 0.9546427043217801, AUC: 0.9979981739476126
+Client 8: Acc: 0.9204097714736013, AUC: 0.995527848862598
+Client 9: Acc: 0.913972286374134, AUC: 0.9950962678699372
+[post] round 100 acc 0.9043
+Epoch 1, Loss: 7.520697593688965
+[comm] round 100 bcast_bytes 102600 upload_bytes 20640
+------------------------- time cost ------------------------- 91.31252384185791
+
+Best accuracy.
+0.8994201159768046
+
+Average time cost per round.
+141.9174703860283
+File path: ../results/Cifar10_FedRE_post_pd_pat_s2_0.h5
+
+Average time cost: 14334.82s.
+All done!
